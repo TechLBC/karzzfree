@@ -1,10 +1,10 @@
-
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import CookieConsent from "@/components/CookieConsent";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -41,7 +41,9 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
+
       <body className={`${manrope.variable} antialiased`}>
+        <CookieConsent />
         <Navbar />
         {children}
         <Footer />
