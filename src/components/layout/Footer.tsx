@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
@@ -18,11 +19,13 @@ const services = [
 
 const partners = [
   {
+    title: "Our Consultant",
     name: "Law Bridge Capital",
     logo: "/images/partner-1-logo.png",
     website: "https://www.lawbridgecapital.com",
   },
   {
+    title: "Our Legal Partner",
     name: "Law Bridge Legal",
     logo: "/images/partner-2-logo.png",
     website: "https://lawbridgelegal.com",
@@ -98,37 +101,40 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* PARTNERS */}
+          {/* CONSULTANT & LEGAL PARTNER */}
           <div>
-            <h3 className="text-sm font-bold text-[#171b2d]">
-              Our Partners
-            </h3>
-
-            <div className="mt-5 flex flex-col gap-4">
+            <div className="flex flex-col gap-5">
               {partners.map((partner) => (
-                <a
-                  key={partner.name}
-                  href={partner.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit ${partner.name} website`}
-                  className="group flex h-[60px] items-center gap-2"
-                >
-                  <div className="flex h-[52px] w-[155px] items-center justify-start">
-                    <Image
-                      src={partner.logo}
-                      alt={partner.name}
-                      width={200}
-                      height={100}
-                      className="max-h-[48px] max-w-[150px] w-auto object-contain contrast-125 saturate-150 brightness-90"
-                    />
-                  </div>
+                <div key={partner.name}>
+                  <h3 className="text-sm font-bold text-[#171b2d]">
+                    {partner.title}
+                  </h3>
 
-                  <ArrowUpRight
-                    size={14}
-                    className="shrink-0 text-[#8a91a3] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
-                </a>
+                  <div className="mt-3">
+                    <a
+                      href={partner.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${partner.name} website`}
+                      className="group flex h-[60px] items-center gap-2"
+                    >
+                      <div className="flex h-[52px] w-[155px] items-center justify-start">
+                        <Image
+                          src={partner.logo}
+                          alt={partner.name}
+                          width={200}
+                          height={100}
+                          className="max-h-[48px] max-w-[150px] w-auto object-contain contrast-125 saturate-150 brightness-90"
+                        />
+                      </div>
+
+                      <ArrowUpRight
+                        size={14}
+                        className="shrink-0 text-[#8a91a3] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      />
+                    </a>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
